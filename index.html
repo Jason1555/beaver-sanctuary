@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Beaver Sanctuary</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='%23a97856'><circle cx='7' cy='8' r='5'/><circle cx='25' cy='8' r='5'/><circle cx='16' cy='17' r='14'/></g><ellipse cx='16' cy='22' rx='9' ry='6.5' fill='%23ecd0a0'/><g fill='%235b4038'><circle cx='10.5' cy='13.5' r='2.2'/><circle cx='21.5' cy='13.5' r='2.2'/><ellipse cx='16' cy='18.5' rx='3.6' ry='2.4'/></g><path fill='%23fff6e6' stroke='%235b4038' d='M12.5 23h7v6h-7zM16 23v6'/></svg>" />
+    <script type="module" crossorigin src="./assets/index-DdVo13Rn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C3Y7cyek.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <p id="loading">Beaver Sanctuary</p>
+
+    <div id="hud" hidden>
+      <div id="labels"></div>
+      <div id="floats" aria-hidden="true"></div>
+
+      <header id="top">
+        <div id="resources">
+          <div class="pill" data-i18n-title="common.wood">
+            <span class="icon" data-icon="wood"></span>
+            <span class="wood"><span id="wood-value">0</span><small id="wood-rate"></small></span>
+          </div>
+          <button id="acorn-pill" class="pill" type="button" data-i18n-title="shop.title" data-i18n-aria-label="shop.title">
+            <span class="icon" data-icon="acorn"></span><span id="acorn-value">0</span>
+          </button>
+          <div id="seed-pill" class="pill" data-i18n-title="common.seeds" hidden>
+            <span class="icon" data-icon="seed"></span><span id="seed-value">0</span>
+          </div>
+          <button id="open-settings" class="round" type="button" data-i18n-aria-label="settings.title"><span class="icon" data-icon="gear"></span></button>
+        </div>
+
+        <div id="dam-card">
+          <button id="open-map" type="button" data-i18n-aria-label="map.exploreAria"><span class="icon" data-icon="map"></span><span data-i18n="map.explore">Explore</span><span class="dot" hidden></span></button>
+          <button id="previous-settlement" class="arrow" type="button" data-i18n-aria-label="nav.prevSettlement" hidden>‹</button>
+          <div id="dam-info">
+            <div id="dam-text"><b id="dam-name"></b><span id="dam-level"></span></div>
+            <div class="bar"><div id="dam-fill" class="fill"></div></div>
+            <div id="fever" class="bar" data-i18n-title="hud.feverHint" hidden><div id="fever-fill" class="fill"></div></div>
+          </div>
+          <button id="next-settlement" class="arrow" type="button" data-i18n-aria-label="nav.nextSettlement" hidden>›</button>
+        </div>
+        <div id="boosts" hidden></div>
+        <button id="raid-alert" type="button" hidden>
+          <span class="icon" data-icon="paw"></span>
+          <span id="raid-text"><b id="raid-title"></b><span id="raid-hint"></span>
+            <span id="raid-bar" class="bar"><span id="raid-fill" class="fill"></span></span></span>
+        </button>
+      </header>
+
+      <div id="toasts" role="status"></div>
+
+      <section id="sheet" aria-labelledby="sheet-title" hidden>
+        <div id="sheet-head">
+          <h2 id="sheet-title"></h2>
+          <button id="sheet-close" class="round" type="button" data-i18n-aria-label="common.close"><span class="icon" data-icon="close"></span></button>
+        </div>
+        <div id="sheet-content"></div>
+      </section>
+
+      <nav id="nav" data-i18n-aria-label="nav.upgrades"></nav>
+
+      <aside id="coach" data-i18n-aria-label="coach.label" hidden>
+        <div id="coach-head"><b id="coach-title"></b><span id="coach-count"></span></div>
+        <p id="coach-text" aria-live="polite"></p>
+        <div id="coach-foot">
+          <span id="coach-number"></span>
+          <button id="coach-skip" type="button" data-i18n="coach.skip">Skip tutorial</button>
+          <button id="coach-confirm" class="buy ready" type="button"></button>
+        </div>
+      </aside>
+      <div id="coach-pointer" aria-hidden="true" hidden>
+        <svg viewBox="0 0 44 52"><path d="M15 3h14v24h12L22 49 3 27h12z"/></svg>
+      </div>
+    </div>
+
+    <div id="ad-wait" data-i18n="ad.loading" hidden>Loading ad…</div>
+
+    <dialog id="confirm-reset">
+      <h2 data-i18n="reset.title">Start over?</h2>
+      <p data-i18n="reset.text">This erases every settlement, upgrade, and Acorn. It cannot be undone.</p>
+      <div>
+        <button class="buy" type="button" data-action="cancel" autofocus data-i18n="reset.keep">Keep playing</button>
+        <button class="buy danger" type="button" data-action="confirm" data-i18n="reset.confirm">Erase everything</button>
+      </div>
+    </dialog>
+
+    <p id="fatal" data-i18n="fatal.webgl" hidden>Beaver Sanctuary needs WebGL to run. Please enable it or try another browser.</p>
+
+  </body>
+</html>
